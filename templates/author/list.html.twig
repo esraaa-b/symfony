@@ -1,0 +1,20 @@
+<h2>Liste des auteurs</h2>
+
+{% if authors is defined and authors is not empty %}
+    <ul>
+        {% for author in authors %}
+            <li>
+                <img src="{{ author.picture }}" alt="{{ author.username }}" width="80">
+                <strong>{{ author.username|upper }}</strong> - {{ author.email }}
+                ({{ author.nb_books }} livres)
+                <a href="{{ path('author_details', {id: author.id}) }}">Détails</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <p>Total auteurs : {{ authors|length }}</p>
+    <p>Total livres : {{ authors|map(a => a.nb_books)|reduce((carry, v) => carry + v) }}</p>
+
+{% else %}
+    <p>Aucun auteur trouvé.</p>
+{% endif %}
